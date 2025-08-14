@@ -66,6 +66,21 @@ def save_mcqs_to_file(mcqs, filename):
         f.write(mcqs)
     return results_path
 
+def clean_text_for_pdf(text):
+    # Replace en dash, em dash, and other problematic unicode characters
+    replacements = {
+        '\u2013': '-',  # en dash
+        '\u2014': '-',  # em dash
+        '\u2018': "'", # left single quote
+        '\u2019': "'", # right single quote
+        '\u201c': '"', # left double quote
+        '\u201d': '"', # right double quote
+    }
+    for uni, rep in replacements.items():
+        text = text.replace(uni, rep)
+    # Remove any other non-latin1 characters
+    return text.encode('latin1', 'replace').decode('latin1')
+
 def create_pdf(mcqs, filename):
     pdf = FPDF()
     pdf.add_page()
@@ -73,7 +88,8 @@ def create_pdf(mcqs, filename):
 
     for mcq in mcqs.split("## MCQ"):
         if mcq.strip():
-            pdf.multi_cell(0, 10, mcq.strip())
+            safe_mcq = clean_text_for_pdf(mcq.strip())
+            pdf.multi_cell(0, 10, safe_mcq)
             pdf.ln(5)  # Add a line break
 
     pdf_path = os.path.join(app.config['RESULTS_FOLDER'], filename)

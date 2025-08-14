@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.env
+.env
+venv/
+myenv/
+
+# VS Code
+.vscode/
+
+# macOS
+.DS_Store
+
+# Results and uploads
+results/
+uploads/
+
+# Logs
+*.log
+
+# PDF and text outputs
+generated_mcqs_*.pdf
+generated_mcqs_*.txt
+
+# Procfile (keep for deployment)
+!Procfile

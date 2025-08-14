@@ -7,14 +7,12 @@ I recently built a powerful tool that leverages the capabilities of LLMs and Lan
 
 ![image](https://github.com/Narendra8767/MCQ-Generator-Using-LangChain/blob/8758a7d8e212741605521ead747cb3ec4705bca2/image/workflow.png)
 
-
 🛠️ Tech Stack:
 LangChain – for prompt templating and OpenAI model interaction<br>
 OpenAI GPT-4 API – for natural language generation<br>
 Flask – to build the web interface<br>
 pdfplumber, python-docx – for extracting text from PDFs and DOCX files<br>
 FPDF – for generating downloadable PDF quiz files<br>
-
 
 📈 Project Workflow:<br>
 1️⃣ File Upload<br>
@@ -33,17 +31,63 @@ Displayed on-screen for review<br>
 Saved as .txt and .pdf for easy download<br>
 Made accessible via a one-click download link<br>
 
+---
 
-📦 Docker Integration:<br>
-To ensure easy deployment and platform independence, I containerized the entire MCQ Generator application using Docker. This allows anyone to run the project in seconds without worrying about environment setup or dependency issues.
+## � Getting Started
 
-✅ Benefits:<br>
-One-command deployment<br>
-Works across any OS with Docker<br>
-No need to manually install Python libraries<br>
-Ideal for demos, workshops, or classroom tools<br>
+### Local Setup
 
-🐳 Public Docker Image:<br>
-You can pull and run it directly from Docker Hub:<br>
-🔗 https://hub.docker.com/repository/docker/narendratekale49/mcq-generator/general
+1. **Clone the repository:**
+   ```sh
+   git clone https://github.com/Narendra8767/MCQ-Generator-Using-LangChain.git
+   cd MCQ-Generator-Using-LangChain
+   ```
+2. **Install dependencies:**
+   ```sh
+   pip install -r requirements.txt
+   ```
+3. **Set your OpenAI API key:**
+   - Create a `.env` file in the project root:
+     ```
+     OPENAI_API_KEY=your_openai_api_key_here
+     ```
+4. **Run the app:**
+   ```sh
+   python app.py
+   ```
+   - Visit `http://127.0.0.1:5000` in your browser.
 
+### Docker Setup
+
+1. **Build and run the container:**
+   ```sh
+   docker build -t mcq-generator .
+   docker run -p 5000:5000 --env OPENAI_API_KEY=your_openai_api_key_here mcq-generator
+   ```
+   - Visit `http://localhost:5000` in your browser.
+
+### DigitalOcean App Platform Deployment
+
+1. **Add a `Procfile` to your repo:**
+   ```
+   web: python app.py
+   ```
+2. **Push your code to GitHub.**
+3. **Create a new app on DigitalOcean App Platform:**
+   - Connect your GitHub repo.
+   - Set the environment variable `OPENAI_API_KEY` in the App Platform dashboard.
+   - The platform will detect the `Procfile` and run your app.
+
+---
+
+## Usage
+
+1. Upload a `.pdf`, `.docx`, or `.txt` file.
+2. Enter the number of MCQs to generate.
+3. Click "Generate" to view, download, or export your MCQs as `.txt` or `.pdf`.
+
+---
+
+## License
+
+MIT
